@@ -1,0 +1,95 @@
+{
+  "name": "pdf-to-json-converter",
+  "version": "1.0.1",
+  "type": "module",
+  "description": "A high-fidelity, structural, and color-aware PDF parsing engine. Extract perfectly-segmented 1:1 document layouts into structured JSON for PDF editors, invoices, and data extraction.",
+  "author": {
+    "name": "Manish Gun",
+    "email": "mail.cto.manish@gmail.com",
+    "url": "https://manishgun.vercel.app"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manishgun/pdf-to-json-converter.git"
+  },
+  "homepage": "https://github.com/manishgun/pdf-to-json-converter",
+  "bugs": {
+    "url": "https://github.com/manishgun/pdf-to-json-converter/issues"
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "browser": "dist/browser.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/browser.js",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "typecheck": "tsc --noEmit",
+    "example:node": "ts-node-esm examples/node-example.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm run test",
+    "deploy": "npm publish --access public"
+  },
+  "keywords": [
+    "pdf",
+    "pdf-to-json",
+    "pdf-to-json-converter",
+    "parse-pdf",
+    "extract-pdf",
+    "pdf-parser",
+    "pdf-extraction",
+    "pdf-editor",
+    "json",
+    "pdfjs",
+    "pdfjs-dist",
+    "pdf-layout",
+    "invoice-parser",
+    "document-parsing",
+    "text-extraction",
+    "canvas",
+    "typescript"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.58",
+    "lodash": "^4.17.21",
+    "pdfjs-dist": "^4.4.168",
+    "tinycolor2": "^1.6.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.58",
+    "@types/lodash": "^4.17.0",
+    "@types/node": "^20.0.0",
+    "@types/tinycolor2": "^1.4.6",
+    "ts-node": "^10.9.2",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.2"
+  },
+  "peerDependencies": {
+    "@napi-rs/canvas": "^0.1.58"
+  },
+  "peerDependenciesMeta": {
+    "canvas": {
+      "optional": true
+    },
+    "@napi-rs/canvas": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
